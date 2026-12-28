@@ -14,9 +14,57 @@
     <style>
       /* низ сторінки не ховається під панеллю телефона */
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      /* Вихід до каталогу завжди зверху: панель у потоці сторінки,
+         тому не перекриває шапку гри, а під час гортання лишається видимою. */
+      #pidminok-catalog-bar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        min-height: 52px;
+        padding: calc(6px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 6px calc(12px + env(safe-area-inset-left, 0px));
+        border-bottom: 1px solid var(--border, #3a4a3a);
+        background: color-mix(in srgb, var(--bg, #101a13) 92%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      #pidminok-catalog-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 1px solid var(--border, #3a4a3a);
+        border-radius: 9999px;
+        background: var(--surface, #1a261d);
+        color: var(--accent, #e0a83e);
+        font: 800 15px/1.2 Nunito, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-decoration: none;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      #pidminok-catalog-link:hover,
+      #pidminok-catalog-link:focus-visible {
+        border-color: var(--accent, #e0a83e);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        outline: none;
+      }
+      #pidminok-catalog-link:active { transform: scale(0.98); }
+      @media (max-width: 420px) {
+        #pidminok-catalog-link { padding-inline: 12px; font-size: 14px; }
+      }
+      /* Панель каталогу лишається доступною й поверх стартових/фазових екранів,
+         а їхній вміст починається нижче, щоб панель нічого не перекривала. */
+      [role="dialog"] > div { padding-top: max(76px, calc(64px + env(safe-area-inset-top, 0px))) !important; }
     </style>
   </head>
   <body>
+    <nav id="pidminok-catalog-bar" aria-label="Навігація Anchak Games">
+      <a id="pidminok-catalog-link" href="https://anchak-0990.github.io/anchak-games/">← До каталогу Anchak Games</a>
+    </nav>
     <div data-game-root=""></div>
     <noscript><p style="padding:2rem;text-align:center;font-family:system-ui,sans-serif">Для гри «ПІДМІНОК» потрібен увімкнений JavaScript.</p></noscript>
     <script>
