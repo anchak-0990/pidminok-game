@@ -103,6 +103,30 @@ Error generating stack: `+l.message+`
       }
       #pidminok-sound-toggle:hover, #pidminok-sound-toggle:focus-visible { opacity: 1; }
       #pidminok-sound-toggle:active { transform: scale(0.96); }
+
+      /* Кнопка займає знизу 12px відступу + 44px висоти (+ safe-area),
+         тобто її верхній край — за 56px + safe-area від низу екрана.
+         У main власний pb-10 — лише 40px, тож останній рядок міг
+         ховатися під кнопкою. Даємо main 72px + safe-area знизу:
+         при догортанні останній рядок лишається на 16px вище кнопки. */
+      [data-game-root] main {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      /* Модальна шторка на телефоні на всю ширину й притиснута донизу,
+         а її власний pb-safe — лише safe-area: без запасу останній рядок
+         у ній не догортається з-під кнопки. Спейсер ::after, а не
+         padding-bottom: його частину браузерів у кінці прокрутки
+         скрол-контейнера не враховує, а спейсер — завжди. Разом із
+         pb-safe виходить 72px + safe-area, як і в main. Від 640px
+         шторка центрована (max-w-lg) і з кнопкою в куті не перетинається,
+         тож там запас не потрібен. Фазові екрани вже мають pb-32. */
+      @media (max-width: 639.98px) {
+        [role="dialog"] > div.overflow-y-auto::after {
+          content: "";
+          display: block;
+          height: 72px;
+        }
+      }
     </style>
     <script>
     (function () {
